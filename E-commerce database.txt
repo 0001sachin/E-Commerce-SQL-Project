@@ -1,0 +1,75 @@
+-- Create Database
+CREATE DATABASE E_Commerce;
+USE E_Commerce;
+
+-- Regions Table
+CREATE TABLE Regions (
+    region_id INT PRIMARY KEY IDENTITY(1,1),
+    region_name VARCHAR(100) NOT NULL
+);
+
+-- Customers Table
+CREATE TABLE Customers (
+    customer_id INT PRIMARY KEY IDENTITY(1,1),
+    customer_name VARCHAR(150) NOT NULL,
+    gender VARCHAR(10),
+    region_id INT,
+    FOREIGN KEY (region_id) REFERENCES Regions(region_id)
+);
+
+-- Categories Table
+CREATE TABLE Categories (
+    category_id INT PRIMARY KEY IDENTITY(1,1),
+    category_name VARCHAR(100) NOT NULL
+);
+
+-- Products Table
+CREATE TABLE Products (
+    product_id INT PRIMARY KEY IDENTITY(1,1),
+    product_name VARCHAR(150) NOT NULL,
+    category_id INT,
+    price DECIMAL(10,2) NOT NULL,
+    FOREIGN KEY (category_id) REFERENCES Categories(category_id)
+);
+
+-- Orders Table
+CREATE TABLE Orders (
+    order_id INT PRIMARY KEY IDENTITY(1,1),
+    customer_id INT,
+    product_id INT,
+    quantity INT NOT NULL,
+    total_price DECIMAL(12,2) NOT NULL,
+    order_date DATE NOT NULL,
+    FOREIGN KEY (customer_id) REFERENCES Customers(customer_id),
+    FOREIGN KEY (product_id) REFERENCES Products(product_id)
+);
+-- Regions
+INSERT INTO Regions (region_name) VALUES ('North'),('South'),('East'),('West');
+
+-- Categories
+INSERT INTO Categories (category_name) VALUES ('Electronics'),('Clothing'),('Furniture');
+
+-- Customers
+INSERT INTO Customers (customer_name, gender, region_id)
+VALUES 
+('Amit Kumar','Male',1),
+('Priya Sharma','Female',2),
+('Rahul Verma','Male',3),
+('Neha Gupta','Female',4);
+
+-- Products
+INSERT INTO Products (product_name, category_id, price)
+VALUES 
+('Laptop',1,50000),
+('Smartphone',1,20000),
+('T-Shirt',2,800),
+('Sofa',3,15000);
+
+-- Orders
+INSERT INTO Orders (customer_id, product_id, quantity, total_price, order_date)
+VALUES
+(1,1,1,50000,'2024-05-01'),
+(2,2,2,40000,'2024-05-02'),
+(3,3,5,4000,'2024-06-10'),
+(4,4,1,15000,'2024-07-15'),
+(1,2,1,20000,'2024-08-05');
